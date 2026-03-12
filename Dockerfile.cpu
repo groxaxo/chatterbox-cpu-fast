@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements-cpu.txt /app/
+RUN pip install --upgrade pip wheel setuptools && \
+    pip install -r requirements-cpu.txt
+
+COPY chatterbox_cpu_fast_v3.py /app/
+COPY start_server.sh /app/
+COPY .env.example /app/.env.example
+
+EXPOSE 8000
+CMD ["/app/start_server.sh"]

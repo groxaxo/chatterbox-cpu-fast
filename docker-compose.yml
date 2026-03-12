@@ -1,0 +1,14 @@
+services:
+  chatterbox:
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu
+    container_name: chatterbox-cpu-fast-v3
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./cb_cache:/app/cb_cache
+      - ./voices:/app/voices
+    restart: unless-stopped

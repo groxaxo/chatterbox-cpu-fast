@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+*.wav
+*.mp3
+*.ogg
+*.flac
+cb_cache/
+voices/
+.idea/
+.vscode/
+*.egg-info/
+dist/
+build/

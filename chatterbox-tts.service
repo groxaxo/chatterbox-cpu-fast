@@ -1,0 +1,16 @@
+[Unit]
+Description=Chatterbox CPU Fast v3 TTS Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/chatterbox-v3
+EnvironmentFile=/opt/chatterbox-v3/.env
+ExecStart=/opt/chatterbox-v3/.venv/bin/python /opt/chatterbox-v3/chatterbox_cpu_fast_v3.py --serve --host 0.0.0.0 --port 8000 --provider cpu --lm q4 --cache-dir /opt/chatterbox-v3/cb_cache
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
